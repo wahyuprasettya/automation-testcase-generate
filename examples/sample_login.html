@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Login Page - Test Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Login Form</h1>
+    
+    <form id="login-form" action="/login" method="POST">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                data-testid="email-input"
+                placeholder="Enter your email"
+                required
+                aria-label="Email address"
+            >
+            <span class="error" id="email-error">Please enter a valid email</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                data-testid="password-input"
+                placeholder="Enter your password"
+                required
+                minlength="8"
+                aria-label="Password"
+            >
+            <span class="error" id="password-error">Password must be at least 8 characters</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="role">User Role</label>
+            <select id="role" name="role" data-testid="role-select" required>
+                <option value="">Select a role</option>
+                <option value="admin">Administrator</option>
+                <option value="user">Regular User</option>
+                <option value="guest">Guest</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" id="remember" name="remember" data-testid="remember-checkbox">
+                Remember me
+            </label>
+        </div>
+        
+        <button type="submit" id="login-btn" data-testid="login-button">
+            Login
+        </button>
+    </form>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="/forgot-password" id="forgot-password-link">Forgot Password?</a> |
+        <a href="/register" id="register-link">Create Account</a>
+    </div>
+    
+    <script>
+        // Simple client-side validation demo
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Reset errors
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+            
+            let isValid = true;
+            
+            // Email validation
+            if (!email.includes('@')) {
+                document.getElementById('email-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Password validation
+            if (password.length < 8) {
+                document.getElementById('password-error').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                alert('Form submitted successfully!');
+                // In real app, this would submit to server
+            }
+        });
+    </script>
+</body>
+</html>
